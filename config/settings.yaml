@@ -1,0 +1,46 @@
+# AI-Based Detection and Prevention of Peer-to-Peer Network Worm Propagation
+# Defensive Educational Simulation Configuration
+
+simulation:
+  default_num_nodes: 30
+  min_nodes: 5
+  max_nodes: 200
+  topology_type: "watts_strogatz"  # options: watts_strogatz, barabasi_albert, erdos_renyi
+  average_degree: 4
+  rewire_probability: 0.25
+  seed: 42
+  max_steps: 50
+
+traffic:
+  normal_conn_freq_mean: 4.5
+  normal_conn_freq_std: 1.5
+  normal_traffic_volume_mean: 120.0  # KB per interval
+  normal_traffic_volume_std: 35.0
+  normal_comm_freq_mean: 8.0
+  normal_comm_freq_std: 2.5
+  suspicious_multiplier: 2.5
+  high_risk_multiplier: 5.0
+  synthetic_dataset_samples: 1200
+  synthetic_anomaly_ratio: 0.15
+
+ai_detector:
+  model_type: "isolation_forest"
+  contamination: 0.15
+  n_estimators: 150
+  random_state: 42
+  # Thresholds on normalized risk score (0.0 = normal, 1.0 = highest anomaly)
+  suspicious_threshold: 0.52
+  high_risk_threshold: 0.72
+  model_path: "models/isolation_forest.joblib"
+  scaler_path: "models/feature_scaler.joblib"
+
+risk_propagation:
+  base_spread_probability: 0.22
+  detection_dampening_factor: 0.85
+  max_theoretical_hops: 6
+
+response:
+  auto_isolate_high_risk: true
+  auto_flag_suspicious: true
+  log_file: "logs/security_events.jsonl"
+  alert_retention_limit: 1000
